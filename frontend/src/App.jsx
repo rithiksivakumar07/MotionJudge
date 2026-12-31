@@ -1,15 +1,41 @@
-﻿import { useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import './App.css'
 import MotionComparison from './MotionComparison'
+import { checkBackendHealth } from './services/api'
 
 function App() {
   const [activePage, setActivePage] = useState('Overview')
+  const [backendStatus, setBackendStatus] = useState('checking')
+
+    useEffect(() => {
+      let isMounted = true
+
+      async function verifyBackend() {
+        try {
+          const health = await checkBackendHealth()
+
+          if (isMounted) {
+            setBackendStatus(
+              health?.status === 'healthy' ? 'online' : 'offline'
+            )
+          }
+        } catch {
+          if (isMounted) {
+            setBackendStatus('offline')
+          }
+        }
+      }
+
+      verifyBackend()
+
+      return () => {
+        isMounted = false
+      }
+    }, [])
 
   const navigation = [
-    { label: 'Overview', icon: '•' },
-    { label: 'Motion Comparison', icon: '•' },
-    { label: 'Model Analysis', icon: '•' },
-    { label: 'Explainability', icon: '•' },
+    { label: 'Overview', icon: 'O' },
+    { label: 'Motion Comparison', icon: '↔' },
   ]
 
   return (
@@ -89,10 +115,25 @@ function App() {
             <article className="metric-card">
               <div className="metric-label">BACKEND STATUS</div>
               <div className="metric-status">
-                <span className="status-dot" />
-                Integrated
+                <span
+                  className={`status-dot ${
+                    backendStatus === 'offline' ? 'status-offline' : ''
+                  }`}
+                />
+                {backendStatus === 'checking'
+                  ? 'Checking...'
+                  : backendStatus === 'online'
+                    ? 'Online'
+                    : 'Offline'}
               </div>
-              <div className="metric-note">FastAPI service configured</div>
+
+              <div className="metric-note">
+                {backendStatus === 'online'
+                  ? 'FastAPI service responding'
+                  : backendStatus === 'checking'
+                    ? 'Checking backend availability'
+                    : 'Backend unavailable'}
+              </div>
             </article>
           </section>
 

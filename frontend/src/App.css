@@ -276,6 +276,10 @@
   flex-shrink: 0;
 }
 
+.status-dot.status-offline {
+  background: #C2414B;
+}
+
 .section-block {
   margin-bottom: 38px;
 }

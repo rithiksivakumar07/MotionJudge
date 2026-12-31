@@ -2,36 +2,60 @@
   import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
 ).replace(/\/+$/, '')
 
-export async function checkBackendHealth() {
-  const response = await fetch(`${API_BASE_URL}/health`)
+async function requestJson(url, options, fallbackMessage) {
+  let response
 
-  if (!response.ok) {
-    throw new Error('Unable to connect to MotionJudge backend.')
+  try {
+    response = await fetch(url, options)
+  } catch {
+    throw new Error(
+      'Unable to reach the MotionJudge backend. Check your connection and try again.'
+    )
   }
 
-  return response.json()
-}
+  let result
 
-export async function predictMotionPreference(payload) {
-  const response = await fetch(`${API_BASE_URL}/predict`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
-  })
-
-  const result = await response.json()
+  try {
+    result = await response.json()
+  } catch {
+    throw new Error(
+      response.ok
+        ? 'The backend returned an invalid response.'
+        : fallbackMessage
+    )
+  }
 
   if (!response.ok) {
     throw new Error(
-      typeof result.detail === 'string'
+      typeof result?.detail === 'string'
         ? result.detail
-        : 'Motion preference prediction failed.'
+        : fallbackMessage
     )
   }
 
   return result
+}
+
+export async function checkBackendHealth() {
+  return requestJson(
+    `${API_BASE_URL}/health`,
+    {},
+    'Unable to connect to MotionJudge backend.'
+  )
+}
+
+export async function predictMotionPreference(payload) {
+  return requestJson(
+    `${API_BASE_URL}/predict`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    },
+    'Motion preference prediction failed.'
+  )
 }
 
 export async function predictMotionPreferenceFromFiles({
@@ -52,20 +76,12 @@ export async function predictMotionPreferenceFromFiles({
     formData.append('video_b', videoB)
   }
 
-  const response = await fetch(`${API_BASE_URL}/predict/upload`, {
-    method: 'POST',
-    body: formData,
-  })
-
-  const result = await response.json()
-
-  if (!response.ok) {
-    throw new Error(
-      typeof result.detail === 'string'
-        ? result.detail
-        : 'Automated motion prediction failed.'
-    )
-  }
-
-  return result
+  return requestJson(
+    `${API_BASE_URL}/predict/upload`,
+    {
+      method: 'POST',
+      body: formData,
+    },
+    'Automated motion prediction failed.'
+  )
 }
