@@ -1,0 +1,73 @@
+{
+  "model_name": "MotionJudge Kinematic Preference Baseline",
+  "model_version": "1.0.0",
+  "model_type": "Bradley-Terry-style Logistic Regression",
+  "feature_names": [
+    "root_path_length",
+    "root_net_displacement",
+    "root_step_std",
+    "root_step_p95",
+    "joint_angular_step_mean",
+    "joint_angular_step_std",
+    "joint_angular_step_p95",
+    "joint_angular_step_max",
+    "root_acceleration_proxy_mean"
+  ],
+  "scaler_mean": [
+    1.065774346812464,
+    0.17651556031496154,
+    0.016796487079004104,
+    0.04878918784652049,
+    0.036619387790091266,
+    0.06216781084439429,
+    0.12949396495254767,
+    0.8393671756122033,
+    0.01178428175551257
+  ],
+  "scaler_scale": [
+    1.1336809450591663,
+    0.24817437954655336,
+    0.02466825738137078,
+    0.06324455154979067,
+    0.031002816581942653,
+    0.04949299862671239,
+    0.10371048017780496,
+    0.7400944117644879,
+    0.015781629955161372
+  ],
+  "coefficients": [
+    -0.27921010332365,
+    -0.19631435632146116,
+    -0.24628415306404952,
+    0.052039808264730716,
+    0.4526321643097813,
+    -0.6864639367884896,
+    -0.43379026959199096,
+    -0.1448085195193578,
+    0.03578829689633529
+  ],
+  "intercept": 0.0,
+  "fit_intercept": false,
+  "hyperparameters": {
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "random_state": 42
+  },
+  "dataset": {
+    "name": "MotionPercept MDM",
+    "training_pairs": 37376,
+    "evaluation_pairs": 9364,
+    "evaluation_orientations": 18728,
+    "split": "Historical connected-component grouped split"
+  },
+  "reproduction_metrics": {
+    "accuracy": 0.6604015378043571,
+    "balanced_accuracy": 0.6604015378043571,
+    "f1": 0.6604015378043571,
+    "auc": 0.7323870573424976,
+    "log_loss": 0.5999135242460032
+  },
+  "evaluation_status": "Historical grouped evaluation reproduction; not an independent blind test",
+  "created_utc": "2026-12-30T07:12:24.417837+00:00"
+}
