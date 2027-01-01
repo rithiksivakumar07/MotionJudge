@@ -1,5 +1,6 @@
 ﻿import numpy as np
 import pytest
+import json
 
 from motionjudge.models.fusion_inference import (
     FusionPreferenceInference,
@@ -88,3 +89,64 @@ def test_fusion_rejects_mismatched_shapes(model):
 
     with pytest.raises(ValueError, match="matching 2D shapes"):
         model.predict_proba(a, b)
+
+def create_fusion_artifact(model, tmp_path, **overrides):
+    artifact = {
+        "feature_names": list(model.feature_names),
+        "scaler_scale": model.scale.tolist(),
+        "coefficients": model.coefficients.tolist(),
+        "scaler_with_mean": False,
+    }
+    artifact.update(overrides)
+
+    path = tmp_path / "fusion_test.json"
+    path.write_text(json.dumps(artifact), encoding="utf-8")
+    return path
+
+
+def test_fusion_rejects_wrong_feature_order(model, tmp_path):
+    names = list(model.feature_names)
+    names[0], names[1] = names[1], names[0]
+
+    path = create_fusion_artifact(
+        model, tmp_path, feature_names=names
+    )
+
+    with pytest.raises(ValueError, match="feature ordering"):
+        FusionPreferenceInference(path)
+
+
+def test_fusion_rejects_invalid_parameter_dimensions(model, tmp_path):
+    path = create_fusion_artifact(
+        model,
+        tmp_path,
+        scaler_scale=[1.0] * 17,
+    )
+
+    with pytest.raises(ValueError, match="parameter dimensions"):
+        FusionPreferenceInference(path)
+
+
+def test_fusion_rejects_non_finite_parameters(model, tmp_path):
+    coefficients = model.coefficients.tolist()
+    coefficients[0] = float("nan")
+
+    path = create_fusion_artifact(
+        model,
+        tmp_path,
+        coefficients=coefficients,
+    )
+
+    with pytest.raises(ValueError, match="non-finite"):
+        FusionPreferenceInference(path)
+
+
+def test_fusion_rejects_unexpected_scaler_configuration(model, tmp_path):
+    path = create_fusion_artifact(
+        model,
+        tmp_path,
+        scaler_with_mean=True,
+    )
+
+    with pytest.raises(ValueError, match="scaler configuration"):
+        FusionPreferenceInference(path)

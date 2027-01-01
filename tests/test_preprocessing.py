@@ -52,3 +52,22 @@ def test_invalid_preference_labels(label):
             valid_motion(),
             label,
         )
+
+def test_non_numpy_input_is_rejected():
+    motion = [[0.0] * 3] * 60
+
+    with pytest.raises(
+        MotionValidationError,
+        match="must be a NumPy array",
+    ):
+        validate_motion_sequence(motion)
+
+
+def test_non_numeric_motion_is_rejected():
+    motion = np.full((60, 25, 3), "invalid", dtype=str)
+
+    with pytest.raises(
+        MotionValidationError,
+        match="must contain numeric values",
+    ):
+        validate_motion_sequence(motion)

@@ -56,3 +56,26 @@ def test_non_finite_feature_is_rejected():
 
     with pytest.raises(ValueError):
         build_pairwise_features(a, b)
+
+def test_missing_feature_in_motion_a_is_rejected():
+    a = make_features()
+    b = make_features()
+    a.pop(KINEMATIC_FEATURE_NAMES[0])
+
+    with pytest.raises(
+        ValueError,
+        match="Motion A has missing or unexpected features",
+    ):
+        build_pairwise_features(a, b)
+
+
+def test_non_finite_feature_in_motion_b_is_rejected():
+    a = make_features()
+    b = make_features()
+    b[KINEMATIC_FEATURE_NAMES[0]] = np.inf
+
+    with pytest.raises(
+        ValueError,
+        match="Motion B features contain non-finite values",
+    ):
+        build_pairwise_features(a, b)

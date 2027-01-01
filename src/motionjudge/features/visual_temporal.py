@@ -65,7 +65,10 @@ def extract_visual_temporal_features(
     capture = cv2.VideoCapture(str(video_path))
 
     if not capture.isOpened():
-        raise ValueError(f"Unable to open video: {video_path}")
+        raise ValueError(
+            "Unable to open the uploaded video. "
+            "Please provide a valid, supported MP4 video."
+        )
 
     frames = []
 
@@ -166,8 +169,10 @@ def extract_visual_temporal_features(
         previous_gray = current_gray
 
     all_flow = np.concatenate(flow_magnitudes).astype(np.float64)
-    foreground_flow = np.concatenate(foreground_magnitudes).astype(
-        np.float64
+    foreground_flow = (
+        np.concatenate(foreground_magnitudes).astype(np.float64)
+        if foreground_magnitudes
+        else np.empty(0, dtype=np.float64)
     )
     background_flow = (
         np.concatenate(background_magnitudes).astype(np.float64)

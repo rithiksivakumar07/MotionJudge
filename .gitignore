@@ -35,6 +35,11 @@ Thumbs.db
 /outputs/
 /logs/
 
+# Test coverage artifacts
+.coverage
+htmlcov/
+coverage.xml
+
 # Notebook checkpoints
 .ipynb_checkpoints/
 

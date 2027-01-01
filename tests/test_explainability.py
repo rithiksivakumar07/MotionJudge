@@ -133,3 +133,31 @@ def test_real_fusion_artifact():
     )
 
     assert len(explainer.feature_names) == 18
+
+def test_empty_model_feature_names(tmp_path):
+    artifact = {
+        "feature_names": [],
+        "scaler_scale": [],
+        "coefficients": [],
+    }
+
+    path = tmp_path / "empty_features.json"
+    path.write_text(json.dumps(artifact), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="no feature names"):
+        PreferenceExplainer(path)
+
+
+def test_invalid_model_parameter_dimensions(tmp_path):
+    artifact = {
+        "feature_names": list(KINEMATIC_FEATURE_NAMES),
+        "scaler_scale": [1.0] * 8,
+        "coefficients": [0.5] * 9,
+        "scaler_mean": [0.0] * 9,
+    }
+
+    path = tmp_path / "invalid_dimensions.json"
+    path.write_text(json.dumps(artifact), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="parameter dimensions"):
+        PreferenceExplainer(path)
