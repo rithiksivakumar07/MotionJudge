@@ -1,8 +1,8 @@
-\# MotionJudge
+# MotionJudge
 
 
 
-\### Explainable Multimodal Human Motion Preference Evaluation Platform
+### Explainable Multimodal Human Motion Preference Evaluation Platform
 
 
 
@@ -14,9 +14,9 @@ It provides two inference approaches:
 
 
 
-\- \*\*Kinematic Preference:\*\* Uses nine movement and temporal features extracted from SMPL motion sequences.
+- **Kinematic Preference:** Uses nine movement and temporal features extracted from SMPL motion sequences.
 
-\- \*\*Fusion Preference:\*\* Combines eleven visual-temporal features with seven articulation features to create an eighteen-dimensional multimodal representation.
+- **Fusion Preference:** Combines eleven visual-temporal features with seven articulation features to create an eighteen-dimensional multimodal representation.
 
 
 
@@ -24,23 +24,23 @@ The platform returns preference probabilities and feature-contribution explanati
 
 
 
-\*\*Live application:\*\* https://motionjudge-frontend.vercel.app/
+**Live application:** https://motionjudge-frontend.vercel.app/
 
 
 
-\*\*Backend API:\*\* https://motionjudge-api.onrender.com
+**Backend API:** https://motionjudge-api.onrender.com
 
 
 
-\*\*API documentation:\*\* https://motionjudge-api.onrender.com/docs
+**API documentation:** https://motionjudge-api.onrender.com/docs
 
 
 
-\---
+---
 
 
 
-\## 1. Project Overview
+## 1. Project Overview
 
 
 
@@ -52,105 +52,105 @@ Users can choose between manual feature input and automated file-based inference
 
 
 
-\### Core capabilities
+### Core capabilities
 
 
 
-\- Pairwise human-motion preference prediction.
+- Pairwise human-motion preference prediction.
 
-\- Kinematic feature extraction from SMPL motion sequences.
+- Kinematic feature extraction from SMPL motion sequences.
 
-\- Visual-temporal feature extraction using dense optical flow.
+- Visual-temporal feature extraction using dense optical flow.
 
-\- Articulation feature extraction using relative joint rotations.
+- Articulation feature extraction using relative joint rotations.
 
-\- Multimodal feature integration.
+- Multimodal feature integration.
 
-\- Feature-contribution explanations.
+- Feature-contribution explanations.
 
-\- Manual and automated inference workflows.
+- Manual and automated inference workflows.
 
-\- Input validation and upload-size restrictions.
+- Input validation and upload-size restrictions.
 
-\- REST API integration.
+- REST API integration.
 
-\- Interactive web interface.
+- Interactive web interface.
 
 
 
-\## 2. System Architecture
+## 2. System Architecture
 
 
 
 ```text
 
-&#x20;                 USER
+                  USER
 
-&#x20;                   |
+                    |
 
-&#x20;                   v
+                    v
 
-&#x20;         REACT + VITE FRONTEND
+          REACT + VITE FRONTEND
 
-&#x20;                   |
+                    |
 
-&#x20;             HTTP / REST API
+              HTTP / REST API
 
-&#x20;                   |
+                    |
 
-&#x20;                   v
+                    v
 
-&#x20;             FASTAPI BACKEND
+              FASTAPI BACKEND
 
-&#x20;                   |
+                    |
 
-&#x20;         +---------+---------+
+          +---------+---------+
 
-&#x20;         |                   |
+          |                   |
 
-&#x20;         v                   v
+          v                   v
 
-&#x20;   KINEMATIC MODEL      FUSION MODEL
+    KINEMATIC MODEL      FUSION MODEL
 
-&#x20;         |                   |
+          |                   |
 
-&#x20;   9 FEATURES          18 FEATURES
+    9 FEATURES          18 FEATURES
 
-&#x20;         |                   |
+          |                   |
 
-&#x20;         v                   v
+          v                   v
 
-&#x20;   PREFERENCE          PREFERENCE
+    PREFERENCE          PREFERENCE
 
-&#x20;   PREDICTION          PREDICTION
+    PREDICTION          PREDICTION
 
-&#x20;         |                   |
+          |                   |
 
-&#x20;         +---------+---------+
+          +---------+---------+
 
-&#x20;                   |
+                    |
 
-&#x20;                   v
+                    v
 
-&#x20;         EXPLAINABILITY ENGINE
+          EXPLAINABILITY ENGINE
 
-&#x20;                   |
+                    |
 
-&#x20;                   v
+                    v
 
-&#x20;         PREDICTION RESPONSE
+          PREDICTION RESPONSE
 
-&#x20;                   |
+                    |
 
-&#x20;                   v
+                    v
 
-&#x20;            FRONTEND RESULTS
+             FRONTEND RESULTS
 
 ```
 
 
 
-\### Technology stack
+### Technology stack
 
 
 
@@ -178,11 +178,11 @@ Users can choose between manual feature input and automated file-based inference
 
 
 
-\## 3. Machine Learning Approaches
+## 3. Machine Learning Approaches
 
 
 
-\### 3.1 Kinematic Preference Model
+### 3.1 Kinematic Preference Model
 
 
 
@@ -190,13 +190,13 @@ The kinematic pipeline extracts nine features from an SMPL motion sequence.
 
 
 
-\*\*Expected input shape:\*\* `(60, 25, 3)`
+**Expected input shape:** `(60, 25, 3)`
 
 
 
-\- First 24 entries: axis-angle joint rotations.
+- First 24 entries: axis-angle joint rotations.
 
-\- Final entry: global root translation.
+- Final entry: global root translation.
 
 
 
@@ -204,23 +204,23 @@ The kinematic pipeline extracts nine features from an SMPL motion sequence.
 
 |---|---|
 
-| 1 | root\_path\_length |
+| 1 | root_path_length |
 
-| 2 | root\_net\_displacement |
+| 2 | root_net_displacement |
 
-| 3 | root\_step\_std |
+| 3 | root_step_std |
 
-| 4 | root\_step\_p95 |
+| 4 | root_step_p95 |
 
-| 5 | joint\_angular\_step\_mean |
+| 5 | joint_angular_step_mean |
 
-| 6 | joint\_angular\_step\_std |
+| 6 | joint_angular_step_std |
 
-| 7 | joint\_angular\_step\_p95 |
+| 7 | joint_angular_step_p95 |
 
-| 8 | joint\_angular\_step\_max |
+| 8 | joint_angular_step_max |
 
-| 9 | root\_acceleration\_proxy\_mean |
+| 9 | root_acceleration_proxy_mean |
 
 
 
@@ -228,7 +228,7 @@ The extracted features represent root movement, joint angular displacement and r
 
 
 
-\### 3.2 Fusion Preference Model
+### 3.2 Fusion Preference Model
 
 
 
@@ -236,35 +236,35 @@ The fusion approach combines visual-temporal and articulation information.
 
 
 
-\*\*Total: 18 features\*\*
+**Total: 18 features**
 
 
 
-\#### Visual-temporal features (11)
+#### Visual-temporal features (11)
 
 
 
-1\. global\_mean\_flow
+1. global_mean_flow
 
-2\. mean\_dynamic\_flow
+2. mean_dynamic_flow
 
-3\. median\_dynamic\_flow
+3. median_dynamic_flow
 
-4\. dynamic\_flow\_std
+4. dynamic_flow_std
 
-5\. dynamic\_flow\_p95
+5. dynamic_flow_p95
 
-6\. dynamic\_flow\_max
+6. dynamic_flow_max
 
-7\. moving\_pixel\_ratio\_1px
+7. moving_pixel_ratio_1px
 
-8\. dynamic\_region\_fraction
+8. dynamic_region_fraction
 
-9\. temporal\_flow\_variation
+9. temporal_flow_variation
 
-10\. flow\_field\_change\_mean
+10. flow_field_change_mean
 
-11\. background\_flow\_mean
+11. background_flow_mean
 
 
 
@@ -272,23 +272,23 @@ These features are extracted using dense optical flow and foreground estimation.
 
 
 
-\#### Articulation features (7)
+#### Articulation features (7)
 
 
 
-1\. articulation\_mean\_angle
+1. articulation_mean_angle
 
-2\. articulation\_median\_angle
+2. articulation_median_angle
 
-3\. articulation\_p95\_angle
+3. articulation_p95_angle
 
-4\. articulation\_max\_angle
+4. articulation_max_angle
 
-5\. articulation\_angle\_std
+5. articulation_angle_std
 
-6\. articulation\_moving\_joint\_ratio
+6. articulation_moving_joint_ratio
 
-7\. articulation\_temporal\_variation
+7. articulation_temporal_variation
 
 
 
@@ -296,7 +296,7 @@ These features quantify joint angular displacement and its temporal variation.
 
 
 
-\*\*Important:\*\* The video and SMPL motion sequence supplied for each candidate must represent the same motion.
+**Important:** The video and SMPL motion sequence supplied for each candidate must represent the same motion.
 
 
 
@@ -304,7 +304,7 @@ The angular measurements are per-frame angular displacements, not angular veloci
 
 
 
-\## 4. Explainability
+## 4. Explainability
 
 
 
@@ -316,17 +316,17 @@ The response includes:
 
 
 
-\- Predicted preference.
+- Predicted preference.
 
-\- Probability assigned to Motion A.
+- Probability assigned to Motion A.
 
-\- Probability assigned to Motion B.
+- Probability assigned to Motion B.
 
-\- Model decision logit.
+- Model decision logit.
 
-\- Individual feature contributions.
+- Individual feature contributions.
 
-\- Direction of each contribution.
+- Direction of each contribution.
 
 
 
@@ -334,11 +334,11 @@ Contribution directions:
 
 
 
-\- `supports\_A`
+- `supports_A`
 
-\- `supports\_B`
+- `supports_B`
 
-\- `neutral`
+- `neutral`
 
 
 
@@ -346,7 +346,7 @@ These explanations describe how the model's features contribute to its preferenc
 
 
 
-\## 5. Input Requirements
+## 5. Input Requirements
 
 
 
@@ -372,23 +372,23 @@ The application validates file extensions, upload sizes, motion dimensions and n
 
 
 
-\## 6. Installation and Local Development
+## 6. Installation and Local Development
 
 
 
-\### Prerequisites
+### Prerequisites
 
 
 
-\- Python 3.14 or newer.
+- Python 3.14 or newer.
 
-\- Node.js and npm.
+- Node.js and npm.
 
-\- Git.
+- Git.
 
 
 
-\### Clone the repository
+### Clone the repository
 
 
 
@@ -402,7 +402,7 @@ cd MotionJudge
 
 
 
-\### Backend setup
+### Backend setup
 
 
 
@@ -414,7 +414,7 @@ Create and activate a virtual environment:
 
 python -m venv .venv
 
-.\\.venv\\Scripts\\Activate.ps1
+.\.venv\\Scripts\\Activate.ps1
 
 ```
 
@@ -462,7 +462,7 @@ Swagger API documentation:
 
 
 
-\### Frontend setup
+### Frontend setup
 
 
 
@@ -486,7 +486,7 @@ Create a `.env` file in the frontend directory:
 
 ```env
 
-VITE\_API\_BASE\_URL=http://127.0.0.1:8000
+VITE_API_BASE_URL=http://127.0.0.1:8000
 
 ```
 
@@ -512,11 +512,11 @@ Frontend:
 
 
 
-\## 7. API Reference
+## 7. API Reference
 
 
 
-\### GET `/`
+### GET `/`
 
 
 
@@ -524,7 +524,7 @@ Returns API information and available models.
 
 
 
-\### GET `/health`
+### GET `/health`
 
 
 
@@ -532,7 +532,7 @@ Checks backend health and model loading status.
 
 
 
-\### POST `/predict`
+### POST `/predict`
 
 
 
@@ -548,11 +548,11 @@ Example request:
 
 {
 
-&#x20; "model": "kinematic",
+  "model": "kinematic",
 
-&#x20; "features\_a": \[0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "features_a": [0, 0, 0, 0, 0, 0, 0, 0, 0],
 
-&#x20; "features\_b": \[1, 1, 1, 1, 1, 1, 1, 1, 1]
+  "features_b": [1, 1, 1, 1, 1, 1, 1, 1, 1]
 
 }
 
@@ -564,7 +564,7 @@ For the fusion model, provide eighteen features for each candidate.
 
 
 
-\### POST `/predict/upload`
+### POST `/predict/upload`
 
 
 
@@ -576,11 +576,11 @@ Required multipart fields:
 
 
 
-\- `model`
+- `model`
 
-\- `motion\_a`
+- `motion_a`
 
-\- `motion\_b`
+- `motion_b`
 
 
 
@@ -588,13 +588,13 @@ Additional fields for fusion:
 
 
 
-\- `video\_a`
+- `video_a`
 
-\- `video\_b`
+- `video_b`
 
 
 
-\### Prediction response
+### Prediction response
 
 
 
@@ -602,17 +602,17 @@ Additional fields for fusion:
 
 {
 
-&#x20; "model\_name": "kinematic",
+  "model_name": "kinematic",
 
-&#x20; "predicted\_preference": "A",
+  "predicted_preference": "A",
 
-&#x20; "probability\_A": 0.75,
+  "probability_A": 0.75,
 
-&#x20; "probability\_B": 0.25,
+  "probability_B": 0.25,
 
-&#x20; "logit": 1.1,
+  "logit": 1.1,
 
-&#x20; "feature\_contributions": \[]
+  "feature_contributions": []
 
 }
 
@@ -624,7 +624,7 @@ The numerical values above are illustrative, not measured benchmark results.
 
 
 
-\## 8. Testing
+## 8. Testing
 
 
 
@@ -634,7 +634,7 @@ Run the available regression suite:
 
 ```powershell
 
-python -m pytest --ignore=tests/test\_preference\_model.py --cov=motionjudge --cov-report=term-missing
+python -m pytest --ignore=tests/test_preference_model.py --cov=motionjudge --cov-report=term-missing
 
 ```
 
@@ -644,11 +644,11 @@ The documented Day 28 regression result was:
 
 
 
-\- 131 tests passed.
+- 131 tests passed.
 
-\- 88% overall coverage across the measured `motionjudge` package.
+- 88% overall coverage across the measured `motionjudge` package.
 
-\- Major inference, feature extraction, validation and explainability modules reached 100% coverage.
+- Major inference, feature extraction, validation and explainability modules reached 100% coverage.
 
 
 
@@ -660,11 +660,11 @@ Coverage measures executed code paths; it does not establish model accuracy or s
 
 
 
-\## 9. Deployment
+## 9. Deployment
 
 
 
-\### Frontend
+### Frontend
 
 
 
@@ -676,7 +676,7 @@ https://motionjudge-frontend.vercel.app/
 
 
 
-\### Backend
+### Backend
 
 
 
@@ -694,7 +694,7 @@ Configure the frontend environment variable:
 
 ```env
 
-VITE\_API\_BASE\_URL=https://motionjudge-api.onrender.com
+VITE_API_BASE_URL=https://motionjudge-api.onrender.com
 
 ```
 
@@ -706,13 +706,13 @@ Configure backend CORS origins using:
 
 ```env
 
-MOTIONJUDGE\_CORS\_ORIGINS=https://motionjudge-frontend.vercel.app
+MOTIONJUDGE_CORS_ORIGINS=https://motionjudge-frontend.vercel.app
 
 ```
 
 
 
-\## 10. Project Structure
+## 10. Project Structure
 
 
 
@@ -730,7 +730,7 @@ MotionJudge/
 
 |   +-- services.py
 
-|   +-- extraction\_service.py
+|   +-- extraction_service.py
 
 |
 
@@ -784,7 +784,7 @@ MotionJudge/
 
 
 
-\## 11. Research Limitations
+## 11. Research Limitations
 
 
 
@@ -800,56 +800,56 @@ Important limitations:
 
 
 
-\- Prediction probabilities should not be interpreted as verified accuracy.
+- Prediction probabilities should not be interpreted as verified accuracy.
 
-\- Feature contributions explain model behaviour, not causal relationships.
+- Feature contributions explain model behaviour, not causal relationships.
 
-\- Generalisation must be established through independent, leakage-controlled evaluation.
+- Generalisation must be established through independent, leakage-controlled evaluation.
 
-\- The current application feature-extraction implementation has not been established as exactly equivalent to every historical research extraction pipeline.
+- The current application feature-extraction implementation has not been established as exactly equivalent to every historical research extraction pipeline.
 
-\- The preference-model test suite requires execution in an environment where its native Scikit-learn dependencies are permitted.
-
-
-
-\## 12. Future Work
+- The preference-model test suite requires execution in an environment where its native Scikit-learn dependencies are permitted.
 
 
 
-\- Broader independent evaluation.
-
-\- Additional robustness and generalisation experiments.
-
-\- Improved multimodal modelling.
-
-\- Expanded explainability analysis.
-
-\- Reproducible research benchmarking.
-
-\- Further application and deployment improvements.
-
-\- IEEE research manuscript preparation.
+## 12. Future Work
 
 
 
-\## 13. Author and Repository
+- Broader independent evaluation.
+
+- Additional robustness and generalisation experiments.
+
+- Improved multimodal modelling.
+
+- Expanded explainability analysis.
+
+- Reproducible research benchmarking.
+
+- Further application and deployment improvements.
+
+- IEEE research manuscript preparation.
 
 
 
-\*\*Project:\*\* MotionJudge
+## 13. Author and Repository
 
 
 
-\*\*GitHub:\*\* https://github.com/rithiksivakumar07/MotionJudge
+**Project:** MotionJudge
 
 
 
-\*\*Live application:\*\* https://motionjudge-frontend.vercel.app/
+**GitHub:** https://github.com/rithiksivakumar07/MotionJudge
 
 
 
-\---
+**Live application:** https://motionjudge-frontend.vercel.app/
 
 
 
-\*MotionJudge â€” Explainable Intelligence for Human Motion Preference Evaluation.\*
+---
+
+
+
+*MotionJudge — Explainable Intelligence for Human Motion Preference Evaluation.*
